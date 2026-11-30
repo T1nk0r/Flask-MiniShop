@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | MiniShop
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to MiniShop</h1>
+    <p>Your one-stop shop for great products.</p>
+    <button>Shop Now</button>
+</section>
+
+<section class="products-section">
+    <h2>Our Products</h2>
+<form action="/" method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search products..."
+        value="{{ search_query }}"
+    >
+    <button type="submit">Search</button>
+</form>
+<!-- Product Category Filters -->
+<div class="category-filters">
+
+    <a href="{{ url_for('home', search=search_query) }}"
+       class="category-filter {% if not selected_category %}active{% endif %}">
+        All Products
+    </a>
+
+    {% for category in categories %}
+        <a href="{{ url_for('home', search=search_query, category=category['category']) }}"
+           class="category-filter {% if selected_category == category['category'] %}active{% endif %}">
+            {{ category['category'] }}
+        </a>
+    {% endfor %}
+
+</div>
+<!-- Product Sorting -->
+<form action="/" method="GET" class="sort-form">
+
+    <input type="hidden" name="search" value="{{ search_query }}">
+    <input type="hidden" name="category" value="{{ selected_category }}">
+
+    <label for="sort">Sort by:</label>
+
+    <select name="sort" id="sort" onchange="this.form.submit()">
+        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest</option>
+        <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+        <option value="name_az" {% if sort_by == 'name_az' %}selected{% endif %}>Name: A–Z</option>
+    </select>
+
+</form>    
+<div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+<div class="product-image">
+    {% if product.image %}
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+    {% else %}
+        🛍️
+    {% endif %}
+</div>
+
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+
+            <div class="product-price">
+                ${{ "%.2f"|format(product.price) }}
+            </div>
+
+            <p class="stock">Stock: {{ product.stock }}</p>
+
+            <a href="{{ url_for('product_detail', product_id=product.id) }}"
+   class="product-button">
+    View Product
+</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

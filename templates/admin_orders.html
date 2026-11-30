@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Orders | MiniShop
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <h1>📦 Admin - Customer Orders</h1>
+
+    {% if orders %}
+
+    <div class="orders-container">
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <h2>
+    <a href="{{ url_for('admin_order_detail', order_id=order['id']) }}">
+        Order #{{ order["id"] }}
+    </a>
+</h2>
+
+            <p><strong>Customer:</strong> {{ order["customer_name"] }}</p>
+
+            <p><strong>Phone:</strong> {{ order["phone"] }}</p>
+
+            <p><strong>Address:</strong> {{ order["address"] }}</p>
+
+            <p><strong>Total:</strong> ${{ "%.2f"|format(order["total_price"]) }}</p>
+
+            <p>
+    <strong>Status:</strong>
+    <span class="status-badge status-{{ order['status']|lower }}">
+        {{ order["status"] }}
+    </span>
+</p>
+            <form class="status-update-form" action="{{ url_for('update_order_status', order_id=order['id']) }}" method="POST">
+
+    <label for="status-{{ order['id'] }}">Update Status:</label>
+
+    <select name="status" id="status-{{ order['id'] }}">
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button type="submit">Update Status</button>
+
+</form>
+
+            <p><strong>Date:</strong> {{ order["order_date"] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-orders">
+        <h2>No orders yet 📭</h2>
+        <p>Customer orders will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

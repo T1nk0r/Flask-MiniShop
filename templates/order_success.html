@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Order Successful | MiniShop
+{% endblock %}
+
+{% block content %}
+
+<section class="success-section">
+
+    <div class="success-card">
+
+        <div class="success-icon">✅</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>
+            Thank you for shopping with MiniShop.
+            Your order has been received.
+        </p>
+
+        <div class="order-number">
+            <h3>Order Number</h3>
+            <p>#{{ order_id }}</p>
+        </div>
+
+        <p class="success-message">
+            We will contact you soon to confirm your order.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="product-button">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

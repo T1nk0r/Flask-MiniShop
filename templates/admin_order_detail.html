@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}
+Order Details | MiniShop
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <a href="{{ url_for('admin_orders') }}" class="back-button">
+        ← Back to All Orders
+    </a>
+
+    <h1>📦 Order #{{ order["id"] }} Details</h1>
+
+    <div class="order-detail-container">
+
+        <div class="order-detail-card">
+
+            <h2>Customer Information</h2>
+
+            <p><strong>Name:</strong> {{ order["customer_name"] }}</p>
+
+            <p><strong>Phone:</strong> {{ order["phone"] }}</p>
+
+            <p><strong>Address:</strong> {{ order["address"] }}</p>
+
+            <p><strong>Payment Method:</strong>{{ order["payment_method"] or "Cash on Delivery" }} </p>
+    
+            <div class="payment-status-update">
+    <p>
+    <strong>Current Payment Status:</strong>
+
+    {% if order["payment_status"] == "Paid" %}
+        <span class="payment-badge payment-paid">Paid</span>
+    {% elif order["payment_status"] == "Pending" %}
+        <span class="payment-badge payment-pending">Pending</span>
+    {% else %}
+        <span class="payment-badge payment-unpaid">Unpaid</span>
+    {% endif %}
+</p>
+
+    <form method="POST">
+        <label for="payment_status"><strong>Update Payment Status:</strong></label>
+
+        <select name="payment_status" id="payment_status">
+            <option value="Unpaid" {% if order["payment_status"] == "Unpaid" %}selected{% endif %}>Unpaid</option>
+            <option value="Pending" {% if order["payment_status"] == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="Paid" {% if order["payment_status"] == "Paid" %}selected{% endif %}>Paid</option>
+        </select>
+
+        <button type="submit">Update Payment Status</button>
+    </form>
+</div>
+
+            <p><strong>Order Date:</strong> {{ order["order_date"] }}</p>
+
+            <p><strong>Total:</strong>
+                ${{ "%.2f"|format(order["total_price"]) }}
+            </p>
+
+        </div>
+
+        <div class="order-detail-card">
+
+            <h2>Ordered Products</h2>
+
+            {% if items %}
+
+                {% for item in items %}
+
+                    <div class="order-product">
+
+                        <h3>{{ item["name"] }}</h3>
+
+                        <p>Quantity: {{ item["quantity"] }}</p>
+
+                        <p>Price per item:
+                            ${{ "%.2f"|format(item["price"]) }}
+                        </p>
+
+                        <p>Subtotal:
+                            ${{ "%.2f"|format(item["price"] * item["quantity"]) }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No products found for this order.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
